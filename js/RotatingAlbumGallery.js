@@ -22,7 +22,7 @@ const images = [
         title: 'Savage', 
         year: '2021', 
         image: 'images/savage-cover.jpg',
-        embedCode: `<iframe width="560" height="315" src="https://youtu.be/8_4Debx0YlQ?si=A31FjkWWnNFVDpyO" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        embedCode: `<iframe width="560" height="315" src="https://youtu.be/4atH_k8v14M?si=BAPJKMRp18PPT-P4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
     },
     { 
         id: 4, 
@@ -36,7 +36,7 @@ const images = [
         title: 'Dreams Come True', 
         year: '2022', 
         image: 'images/dream-cover.jpg',
-        embedCode: `<iframe width="560" height="315" src="https://youtu.be/S3Z6N7U7f6I?si=ttZAyt_t2KzV1Qp0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
+        embedCode: `<iframe width="560" height="315" src="https://youtu.be/V5urCrBttPQ?si=uIhrIW3cZOgth9RT" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
     },
     { 
         id: 6, 

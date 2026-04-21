@@ -1,11 +1,12 @@
-html, body {
+html,
+body {
     width: 100%;
     margin: 0;
     padding: 0;
-    overflow-x: hidden; /* 横スクロールを防ぐ */
+    overflow-x: hidden;
 }
 
-/* リセット */
+/* reset */
 * {
     margin: 0;
     padding: 0;
@@ -13,18 +14,28 @@ html, body {
 }
 
 body {
-    margin: 0;
-    padding: 0;
     background-color: #000;
-    min-height: 100vh; /* 追加：最小高さを設定 */
-    width: 100%; /* 追加：幅を100%に */
+    min-height: 100vh;
+    width: 100%;
+    color: #fff;
+    font-family: 'Noto Sans JP', sans-serif;
 }
 
 main {
     background-color: #000;
 }
 
-/* ヘッダーナビゲーション */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+section {
+    margin: 0;
+    padding: 4rem 0;
+}
+
+/* header */
 .main-header {
     position: fixed;
     top: 0;
@@ -34,6 +45,10 @@ main {
     padding: 1rem 0;
     z-index: 1000;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.main-nav {
+    width: 100%;
 }
 
 .main-nav ul {
@@ -46,6 +61,10 @@ main {
     gap: 4rem;
 }
 
+.main-nav li {
+    list-style: none;
+}
+
 .main-nav a {
     color: white;
     text-decoration: none;
@@ -55,13 +74,14 @@ main {
     padding: 0.5rem 1rem;
     transition: all 0.3s ease;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .main-nav a:hover {
     color: #fe0303;
 }
 
-/* フッター */
+/* footer */
 footer {
     background-color: #333;
     color: #fff;
@@ -97,254 +117,948 @@ footer {
     transform: scale(1.2);
 }
 
-/* 全体の共通スタイル */
-section {
-    margin: 0;
-    padding: 4rem 0;
-}
-
-/* コンタクトセクション */
-#contact {
+/* news */
+#schedule {
     background-color: #000;
-    padding: 4rem 0;
     color: white;
     margin: 0;
-    padding-top: 60px;
+    padding: 4rem 0;
 }
 
-.contact-form {
-    max-width: 600px;
+.updates-list {
+    max-width: 800px;
     margin: 0 auto;
     padding: 0 20px;
-    background-color: #000;
 }
 
-.contact-header {
-    text-align: center;
-    margin-bottom: 3rem;
+.update-item {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #333;
 }
 
-.contact-header h2 {
-    font-size: 2.5em;
-    margin-bottom: 0.5em;
+.update-item:first-child {
+    border-top: 1px solid #333;
 }
 
-.contact-header p {
-    color: #cccccc;
+.update-item .date {
+    color: #999;
+    min-width: 120px;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
 }
 
-.form-group {
-    margin-bottom: 1.5rem;
+.update-item p {
+    color: #fff;
+    line-height: 1.8;
 }
 
-.form-group label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: bold;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 0.8rem;
-    border: 1px solid #333;
-    border-radius: 4px;
-    background-color: #1a1a1a;
-    color: white;
-    transition: all 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
-    border-color: #800080;
-    background-color: rgba(255, 255, 255, 0.15);
-}
-
-.submit-btn {
-    background-color: #800080;
-    color: white;
-    padding: 1rem 2rem;
-    border: none;
-    border-radius: 50px;
-    cursor: pointer;
-    font-weight: bold;
-    width: 100%;
-    transition: all 0.3s ease;
-}
-
-.submit-btn:hover {
-    background-color: #9a009a;
-    transform: translateY(-2px);
-}
-
-/* レスポンシブ対応の統合 */
+/* ===== desktop / tablet adjustments ===== */
 @media (max-width: 1200px) {
     .gallery {
         padding: 0 15px;
     }
-    
+
     .modal-content {
         width: 95%;
         margin: 20px auto;
     }
- }
- 
- @media (max-width: 1024px) {
+}
+
+@media (max-width: 1024px) {
     .gallery {
         grid-template-columns: repeat(2, 1fr);
         gap: 15px;
         padding: 15px;
     }
- }
- 
- @media (max-width: 992px) {
+
+    .main-nav ul {
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 992px) {
     .hover-effect {
         width: 48%;
         margin-bottom: 20px;
     }
- }
- 
+}
 
-/* モバイルでのスクロール対応を追加 */
-@media (max-width: 576px) {
-    .modal-content {
+/* ===== mobile / small tablet ===== */
+@media (max-width: 768px) {
+    body {
+        overflow-x: hidden;
+    }
+
+    .container,
+    .wrapper,
+    main,
+    section {
         width: 100%;
         margin: 0;
-        border-radius: 0;
-        min-height: auto; /* 100vhから変更 */
-        padding-bottom: 60px; /* 下部に余白を追加 */
+    }
+
+    /* header */
+    .main-header {
+        padding: 0.8rem 0;
+    }
+
+    .main-nav ul {
+        display: grid;
+        grid-template-columns: repeat(4, auto);
+        justify-content: center;
+        align-items: center;
+        gap: 0.8rem 1.2rem;
+        padding: 0 12px;
+    }
+
+    .main-nav li {
+        display: flex;
+        justify-content: center;
+    }
+
+    .main-nav a {
+        font-size: 0.85rem;
+        padding: 0.2rem 0.3rem;
+        letter-spacing: 0.06em;
+    }
+
+    /* hero: black space fix */
+    .hero-section {
+        min-height: auto !important;
+        height: auto !important;
+        padding-top: 72px !important;
+    }
+
+    .video-wrapper {
+        position: relative !important;
+        inset: auto !important;
+        width: 100% !important;
+        aspect-ratio: 16 / 9 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .video-wrapper iframe {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        transform: none !important;
+    }
+
+    .hero-content {
+        position: absolute !important;
+        inset: 72px 0 auto 0 !important;
+        min-height: auto !important;
+        height: calc(100vw * 9 / 16) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 !important;
+        z-index: 3;
+    }
+
+    .hero-content h1 {
+        margin: 0;
+        text-align: center;
+        font-size: 3.8rem;
+        line-height: 1;
+    }
+
+    /* home */
+    #home {
+        padding: 20px 0 24px !important;
+    }
+
+    .home-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .home-text {
+        padding: 0 16px;
+        text-align: center;
+    }
+
+    .home-text h2 {
+        margin-bottom: 10px;
+        font-size: 1.8rem;
+        line-height: 1.25;
+    }
+
+    .home-text p {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    .home-image {
+        width: calc(100% - 32px);
+        margin: 0 auto;
+        height: auto;
+        max-height: none;
+        object-fit: cover;
+    }
+
+    /* profile */
+    #profile {
+        padding: 28px 0 24px !important;
+    }
+
+    .profile-header {
+        margin-bottom: 18px !important;
+        padding: 0 16px;
+    }
+
+    .profile-header h2 {
+        margin-bottom: 10px;
+    }
+
+    .gallery {
+        width: calc(100% - 32px);
+        margin: 0 auto;
+    }
+
+    /* modal */
+    .modal {
+        padding: 20px 12px;
+        overflow-y: auto;
+    }
+
+    .modal-content {
+        display: flex;
+        flex-direction: column !important;
+        width: 100%;
+        max-width: 520px;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 auto;
+        border-radius: 16px;
+        overflow: visible;
     }
 
     .modal-image {
-        height: 200px;
+        width: 100% !important;
+        height: auto !important;
+        flex: none;
     }
 
-    .modal-info {
-        padding: 15px;
+    .modal-image img,
+    #modalImage,
+    .member-image {
+        display: block;
+        width: 100%;
+        height: auto !important;
+        max-height: 360px;
+        object-fit: cover;
     }
- 
-    .modal-name, 
+
+    .modal-info,
+    .member-info {
+        width: 100% !important;
+        flex: none;
+        padding: 20px 18px 24px;
+        overflow: visible;
+    }
+
     .modal-info h3,
-    .member-name {
+    #modalName {
         font-size: 2rem;
-        margin-bottom: 20px;
+        line-height: 1.15;
+        margin-bottom: 14px;
+        color: #fff;
     }
- 
-    /* ギャラリー関連 */
-    .hover-effect {
-        width: 48%;
-        margin-bottom: 15px;
+
+    .modal-info p,
+    #modalDescription,
+    #modalDetails p,
+    .info-value {
+        font-size: 1rem;
+        line-height: 1.85;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        white-space: normal;
     }
- }
- 
- @media (max-width: 576px) {
-    /* ギャラリー関連 */
+
+    #modalDetails {
+        margin-top: 18px;
+    }
+
+    #modalDetails p {
+        margin-bottom: 12px;
+    }
+
+    .info-item {
+        margin: 12px 0;
+        padding: 8px 0;
+    }
+
+    .info-label {
+        color: #888;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+    }
+
+    /* album */
+    #albums {
+        padding: 32px 0 28px !important;
+    }
+
+    .albums-header {
+        margin-bottom: 16px;
+        padding: 0 16px;
+    }
+
+    .album-gallery {
+        height: 280px;
+    }
+
+    /* news */
+    #schedule {
+        padding: 32px 0 32px !important;
+    }
+
+    .schedule-header {
+        margin-bottom: 18px;
+        padding: 0 16px;
+    }
+
+    .updates-list {
+        width: calc(100% - 32px);
+        padding: 0;
+    }
+
+    .update-item {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .update-item .date {
+        min-width: auto;
+    }
+
+    /* footer */
+    footer {
+        padding: 28px 0 32px;
+    }
+}
+
+@media (max-width: 576px) {
+    section {
+        padding: 28px 0;
+    }
+
+    .main-header {
+        padding: 0.7rem 0;
+    }
+
+    .main-nav ul {
+        grid-template-columns: repeat(2, auto);
+        gap: 0.7rem 1.4rem;
+    }
+
+    .main-nav a {
+        font-size: 0.82rem;
+        padding: 0.2rem 0.3rem;
+    }
+
+    .hero-section {
+        padding-top: 68px !important;
+    }
+
+    .hero-content {
+        inset: 68px 0 auto 0 !important;
+    }
+
+    .hero-content h1 {
+        font-size: 3.2rem;
+    }
+
+    #home {
+        padding: 16px 0 20px !important;
+    }
+
+    .home-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .home-text p {
+        font-size: 0.88rem;
+    }
+
     .gallery {
         grid-template-columns: 1fr;
         gap: 10px;
         padding: 10px;
+        width: calc(100% - 24px);
     }
- 
+
     .gallery-item .name {
         font-size: 1rem;
     }
- 
+
     .hover-effect {
         width: 100%;
         margin-bottom: 15px;
     }
- 
-    /* モーダル関連 */
+
+    .home-content {
+        gap: 14px;
+    }
+
+    .home-image,
+    .updates-list {
+        width: calc(100% - 24px);
+    }
+
+    .modal {
+        padding: 0;
+    }
+
     .modal-content {
         width: 100%;
+        max-width: 100%;
+        min-height: 100vh;
         margin: 0;
         border-radius: 0;
-        min-height: 100vh;
+        padding-bottom: 30px;
     }
- 
+
     .modal-image,
     .member-image {
-        height: 200px;
-    }
- 
-    .modal-info,
-    .member-info {
-        padding: 15px;
-    }
- 
-    .modal-name,
-    .modal-info h3,
-    .modal-header h2,
-    .member-name {
-        font-size: 2.5rem;
-        color: #fff;
-        margin-bottom: 20px;
-    }
-    
-    /* 情報項目 */
-    .info-item {
-        margin: 15px 0;
-        padding: 10px 0;
-    }
-    
-    .info-label {
-        color: #888;
-        font-size: 1rem;
-        margin-bottom: 5px;
-    }
-    
-    .info-value {
-        color: #fff;
-        font-size: 1.1rem;
-    }
- }
- 
-/* モバイル対応（小さい画面でも横並びのまま） */
-@media (max-width: 768px) {
-    body {
-        overflow-x: hidden; /* 横スクロールを防止 */
-    }
-
-      /* コンテナ要素の調整 */
-    .container, .wrapper, main, section {
-        width: 100%;
-        margin: 0;
-    }
-
-    .modal-content {
-        flex-direction: row; /* 横並びのまま */
-        width: 95%; /* 画面幅いっぱいに調整 */
         height: auto;
     }
 
-    .modal-image {
-        width: 50%; /* 画像の幅を維持 */
+    .modal-image img,
+    #modalImage {
+        max-height: 300px;
     }
 
-    .modal-info {
-        width: 50%; /* テキストの幅を維持 */
-        padding: 15px;
+    .modal-info,
+    .member-info {
+        width: 100%;
+        padding: 18px 15px 20px;
+    }
+
+    .modal-name,
+    .modal-info h3,
+    .modal-header h2,
+    .member-name,
+    #modalName {
+        font-size: 1.8rem;
+        color: #fff;
+        margin-bottom: 12px;
+        line-height: 1.2;
+    }
+
+    .modal-info p,
+    #modalDescription,
+    #modalDetails p {
+        font-size: 0.98rem;
+        line-height: 1.8;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        white-space: normal;
+    }
+
+    #modalDetails p strong {
+        display: inline-block;
+        min-width: 92px;
+    }
+
+    .info-item {
+        margin: 12px 0;
+        padding: 8px 0;
+    }
+
+    .info-label {
+        color: #888;
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+    }
+
+    .info-value {
+        color: #fff;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    #profile {
+        padding: 20px 0 20px !important;
+    }
+
+    #albums {
+        padding: 24px 0 20px !important;
+    }
+
+    #schedule {
+        padding: 24px 0 28px !important;
+    }
+
+    .profile-header,
+    .albums-header,
+    .schedule-header {
+        margin-bottom: 16px;
+    }
+
+    .update-item {
+        padding: 12px 0;
+    }
+
+    .update-item .date {
+        font-size: 0.9rem;
+    }
+
+    .update-item p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .album-gallery {
+        height: 240px;
     }
 }
 
-/* モバイルでのスクロール対応を追加 */
-@media (max-width: 576px) {
+/* =========================
+   FINAL: Profile Modal Fix
+   (override everything)
+========================= */
+
+/* オーバーレイ */
+.modal {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.75);
+    z-index: 2000;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+/* 本体 */
+.modal-content {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    width: 900px;
+    max-width: 95%;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+/* 左：画像 */
+.modal-image {
+    width: 50%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-image img,
+#modalImage {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain; /* ← ここが超重要（切れ防止） */
+    object-position: center;
+    background: #000;
+}
+
+/* 右：テキスト */
+.modal-info,
+.member-info {
+    width: 50%;
+    padding: 32px 28px;
+    color: #fff;
+}
+
+/* 名前 */
+.modal-info h3,
+#modalName {
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+}
+
+/* 説明文 */
+.modal-info p,
+#modalDescription {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+/* 詳細 */
+#modalDetails {
+    margin-top: 18px;
+}
+
+#modalDetails p {
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 10px;
+}
+
+#modalDetails p strong {
+    display: inline-block;
+    min-width: 110px;
+    color: #aaa;
+}
+
+/* 閉じる */
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 18px;
+    font-size: 28px;
+    color: #fff;
+    cursor: pointer;
+    z-index: 10;
+}
+
+/* =========================
+   TABLET
+========================= */
+@media (max-width: 768px) {
+    .modal {
+        padding: 16px 12px;
+    }
+
     .modal-content {
-        width: 100%;
-        margin: 0;
-        border-radius: 0;
-        min-height: auto; /* 100vhから変更 */
-        padding-bottom: 60px; /* 下部に余白を追加 */
+        flex-direction: column !important;
+        width: 440px;
+        max-width: 100%;
+        border-radius: 14px;
     }
 
     .modal-image {
-        height: 200px;
+        width: 100%;
     }
 
-    .modal-info {
-        padding: 15px;
+    .modal-image img,
+    #modalImage {
+        width: 100%;
+        height: 260px !important;
+        max-height: 260px !important;
+        object-fit: contain; /* ← 切れ防止 */
+    }
+
+    .modal-info,
+    .member-info {
+        width: 100%;
+        padding: 18px 18px 22px;
+    }
+
+    .modal-info h3,
+    #modalName {
+        font-size: 1.6rem;
+        margin-bottom: 12px;
+    }
+
+    .modal-info p,
+    #modalDescription,
+    #modalDetails p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    #modalDetails {
+        margin-top: 14px;
+    }
+
+    #modalDetails p strong {
+        min-width: 100px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 576px) {
+    .modal {
+        padding: 0;
+    }
+
+    .modal-content {
+        width: calc(100% - 20px);
+        margin: 12px auto;
+        border-radius: 12px;
+    }
+
+    .modal-image img,
+    #modalImage {
+        height: 220px !important;
+        max-height: 220px !important;
+        object-fit: contain; /* ← 切れ防止 */
+    }
+
+    .modal-info,
+    .member-info {
+        padding: 16px 16px 20px;
+    }
+
+    .modal-info h3,
+    #modalName {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+    }
+
+    .modal-info p,
+    #modalDescription,
+    #modalDetails p {
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+
+    #modalDetails p strong {
+        min-width: 92px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 576px) {
+    .modal {
+        padding: 0;
+    }
+
+    .modal-content {
+        width: calc(100% - 20px);
+        margin: 12px auto;
+        border-radius: 12px;
+    }
+
+    .modal-image img,
+    #modalImage {
+        height: 220px !important;
+        max-height: 220px !important;
+    }
+
+    .modal-info,
+    .member-info {
+        padding: 16px 16px 20px;
+    }
+
+    .modal-info h3,
+    #modalName {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+    }
+
+    .modal-info p,
+    #modalDescription,
+    #modalDetails p {
+        font-size: 0.9rem;
+        line-height: 1.65;
+    }
+
+    #modalDetails p strong {
+        min-width: 92px;
+    }
+}
+
+/* =========================
+   HOME spacing killer
+========================= */
+@media (max-width: 768px) {
+    #home {
+        padding: 16px 0 20px !important;
+        min-height: auto !important;
+        height: auto !important;
+    }
+
+    .home-content {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    .home-text {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 16px !important;
+        margin: 0 !important;
+        text-align: center;
+    }
+
+    .home-text h2 {
+        margin-bottom: 8px !important;
+    }
+
+    .home-text p {
+        margin: 0 !important;
+    }
+
+    .home-image {
+        width: calc(100% - 32px) !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 auto !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #home {
+        padding: 12px 0 16px !important;
+    }
+
+    .home-content {
+        gap: 10px !important;
+    }
+
+    .home-text {
+        padding: 0 12px !important;
+    }
+
+    .home-image {
+        width: calc(100% - 24px) !important;
+    }
+}
+
+/* =========================
+   PROFILE gap killer
+========================= */
+@media (max-width: 768px) {
+    #profile {
+        padding-top: 8px !important;
+        margin-top: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
+    }
+
+    .profile-header {
+        margin: 0 0 14px !important;
+        padding: 0 16px !important;
+    }
+
+    .profile-header h2 {
+        margin: 0 0 8px !important;
+        line-height: 1.1;
+    }
+
+    .profile-header p {
+        margin: 0 !important;
+    }
+
+    .gallery {
+        margin-top: 0 !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #profile {
+        padding-top: 0 !important;
+        padding-bottom: 20px !important;
+    }
+
+    .profile-header {
+        margin-bottom: 12px !important;
+        padding: 0 12px !important;
+    }
+
+    .profile-header h2 {
+        margin-bottom: 6px !important;
+        font-size: 3rem !important;
+    }
+
+    .profile-header p {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .gallery {
+        width: calc(100% - 24px) !important;
+        margin: 0 auto !important;
+    }
+}
+
+/* =========================
+   UPDATES gap killer
+========================= */
+@media (max-width: 768px) {
+    #albums {
+        padding-bottom: 8px !important;
+        margin-bottom: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
+    }
+
+    .albums-header {
+        margin-bottom: 12px !important;
+    }
+
+    .album-gallery {
+        margin-bottom: 0 !important;
+    }
+
+    #schedule {
+        padding-top: 8px !important;
+        margin-top: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
+    }
+
+    .schedule-header {
+        margin: 0 0 14px !important;
+        padding: 0 16px !important;
+    }
+
+    .schedule-header h2 {
+        margin: 0 0 8px !important;
+        line-height: 1.1;
+    }
+
+    .schedule-header p {
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 576px) {
+    #albums {
+        padding-bottom: 0 !important;
+    }
+
+    #schedule {
+        padding-top: 0 !important;
+        padding-bottom: 24px !important;
+    }
+
+    .schedule-header {
+        margin-bottom: 12px !important;
+        padding: 0 12px !important;
+    }
+
+    .schedule-header h2 {
+        font-size: 3rem !important;
+        margin-bottom: 6px !important;
+    }
+
+    .schedule-header p {
+        font-size: 0.95rem !important;
+        line-height: 1.5 !important;
+    }
+
+    .updates-list {
+        margin-top: 0 !important;
     }
 }
