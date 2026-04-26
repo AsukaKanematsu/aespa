@@ -154,15 +154,10 @@ footer {
     line-height: 1.8;
 }
 
-/* ===== desktop / tablet adjustments ===== */
+/* desktop / tablet */
 @media (max-width: 1200px) {
     .gallery {
         padding: 0 15px;
-    }
-
-    .modal-content {
-        width: 95%;
-        margin: 20px auto;
     }
 }
 
@@ -185,7 +180,7 @@ footer {
     }
 }
 
-/* ===== mobile / small tablet ===== */
+/* mobile / small tablet */
 @media (max-width: 768px) {
     body {
         overflow-x: hidden;
@@ -199,7 +194,6 @@ footer {
         margin: 0;
     }
 
-    /* header */
     .main-header {
         padding: 0.8rem 0;
     }
@@ -224,7 +218,6 @@ footer {
         letter-spacing: 0.06em;
     }
 
-    /* hero: black space fix */
     .hero-section {
         min-height: auto !important;
         height: auto !important;
@@ -269,170 +262,123 @@ footer {
         line-height: 1;
     }
 
-    /* home */
     #home {
-        padding: 20px 0 24px !important;
+        padding: 16px 0 20px !important;
+        min-height: auto !important;
+        height: auto !important;
     }
 
     .home-content {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-        width: 100%;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center;
+        justify-content: flex-start !important;
+        gap: 12px !important;
+        width: 100% !important;
+        min-height: auto !important;
+        height: auto !important;
         margin: 0 !important;
         padding: 0 !important;
     }
 
     .home-text {
-        padding: 0 16px;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 16px !important;
+        margin: 0 !important;
         text-align: center;
     }
 
     .home-text h2 {
-        margin-bottom: 10px;
+        margin-bottom: 8px !important;
         font-size: 1.8rem;
         line-height: 1.25;
     }
 
     .home-text p {
+        margin: 0 !important;
         font-size: 0.92rem;
         line-height: 1.7;
     }
 
     .home-image {
-        width: calc(100% - 32px);
-        margin: 0 auto;
-        height: auto;
-        max-height: none;
+        width: calc(100% - 32px) !important;
+        margin: 0 auto !important;
+        height: auto !important;
+        max-height: none !important;
         object-fit: cover;
     }
 
-    /* profile */
     #profile {
-        padding: 28px 0 24px !important;
+        padding-top: 8px !important;
+        padding-bottom: 20px !important;
+        margin-top: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
     }
 
     .profile-header {
-        margin-bottom: 18px !important;
-        padding: 0 16px;
+        margin: 0 0 14px !important;
+        padding: 0 16px !important;
     }
 
     .profile-header h2 {
-        margin-bottom: 10px;
+        margin: 0 0 8px !important;
+        line-height: 1.1;
+    }
+
+    .profile-header p {
+        margin: 0 !important;
     }
 
     .gallery {
         width: calc(100% - 32px);
-        margin: 0 auto;
+        margin: 0 auto !important;
+        padding: 0;
     }
 
-    /* modal */
-    .modal {
-        padding: 20px 12px;
-        overflow-y: auto;
-    }
-
-    .modal-content {
-        display: flex;
-        flex-direction: column !important;
-        width: 100%;
-        max-width: 520px;
-        height: auto !important;
-        min-height: auto !important;
-        margin: 0 auto;
-        border-radius: 16px;
-        overflow: visible;
-    }
-
-    .modal-image {
-        width: 100% !important;
-        height: auto !important;
-        flex: none;
-    }
-
-    .modal-image img,
-    #modalImage,
-    .member-image {
-        display: block;
-        width: 100%;
-        height: auto !important;
-        max-height: 360px;
-        object-fit: cover;
-    }
-
-    .modal-info,
-    .member-info {
-        width: 100% !important;
-        flex: none;
-        padding: 20px 18px 24px;
-        overflow: visible;
-    }
-
-    .modal-info h3,
-    #modalName {
-        font-size: 2rem;
-        line-height: 1.15;
-        margin-bottom: 14px;
-        color: #fff;
-    }
-
-    .modal-info p,
-    #modalDescription,
-    #modalDetails p,
-    .info-value {
-        font-size: 1rem;
-        line-height: 1.85;
-        word-break: keep-all;
-        overflow-wrap: break-word;
-        white-space: normal;
-    }
-
-    #modalDetails {
-        margin-top: 18px;
-    }
-
-    #modalDetails p {
-        margin-bottom: 12px;
-    }
-
-    .info-item {
-        margin: 12px 0;
-        padding: 8px 0;
-    }
-
-    .info-label {
-        color: #888;
-        font-size: 0.95rem;
-        margin-bottom: 4px;
-    }
-
-    /* album */
     #albums {
-        padding: 32px 0 28px !important;
+        padding: 32px 0 8px !important;
+        margin-bottom: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
     }
 
     .albums-header {
-        margin-bottom: 16px;
+        margin-bottom: 12px !important;
         padding: 0 16px;
     }
 
     .album-gallery {
         height: 280px;
+        margin-bottom: 0 !important;
     }
 
-    /* news */
     #schedule {
-        padding: 32px 0 32px !important;
+        padding: 8px 0 24px !important;
+        margin-top: 0 !important;
+        min-height: auto !important;
+        height: auto !important;
     }
 
     .schedule-header {
-        margin-bottom: 18px;
-        padding: 0 16px;
+        margin: 0 0 14px !important;
+        padding: 0 16px !important;
+    }
+
+    .schedule-header h2 {
+        margin: 0 0 8px !important;
+        line-height: 1.1;
+    }
+
+    .schedule-header p {
+        margin: 0 !important;
     }
 
     .updates-list {
         width: calc(100% - 32px);
         padding: 0;
+        margin-top: 0 !important;
     }
 
     .update-item {
@@ -444,7 +390,6 @@ footer {
         min-width: auto;
     }
 
-    /* footer */
     footer {
         padding: 28px 0 32px;
     }
@@ -482,443 +427,6 @@ footer {
     }
 
     #home {
-        padding: 16px 0 20px !important;
-    }
-
-    .home-text h2 {
-        font-size: 1.5rem;
-    }
-
-    .home-text p {
-        font-size: 0.88rem;
-    }
-
-    .gallery {
-        grid-template-columns: 1fr;
-        gap: 10px;
-        padding: 10px;
-        width: calc(100% - 24px);
-    }
-
-    .gallery-item .name {
-        font-size: 1rem;
-    }
-
-    .hover-effect {
-        width: 100%;
-        margin-bottom: 15px;
-    }
-
-    .home-content {
-        gap: 14px;
-    }
-
-    .home-image,
-    .updates-list {
-        width: calc(100% - 24px);
-    }
-
-    .modal {
-        padding: 0;
-    }
-
-    .modal-content {
-        width: 100%;
-        max-width: 100%;
-        min-height: 100vh;
-        margin: 0;
-        border-radius: 0;
-        padding-bottom: 30px;
-    }
-
-    .modal-image,
-    .member-image {
-        height: auto;
-    }
-
-    .modal-image img,
-    #modalImage {
-        max-height: 300px;
-    }
-
-    .modal-info,
-    .member-info {
-        width: 100%;
-        padding: 18px 15px 20px;
-    }
-
-    .modal-name,
-    .modal-info h3,
-    .modal-header h2,
-    .member-name,
-    #modalName {
-        font-size: 1.8rem;
-        color: #fff;
-        margin-bottom: 12px;
-        line-height: 1.2;
-    }
-
-    .modal-info p,
-    #modalDescription,
-    #modalDetails p {
-        font-size: 0.98rem;
-        line-height: 1.8;
-        word-break: keep-all;
-        overflow-wrap: break-word;
-        white-space: normal;
-    }
-
-    #modalDetails p strong {
-        display: inline-block;
-        min-width: 92px;
-    }
-
-    .info-item {
-        margin: 12px 0;
-        padding: 8px 0;
-    }
-
-    .info-label {
-        color: #888;
-        font-size: 0.95rem;
-        margin-bottom: 4px;
-    }
-
-    .info-value {
-        color: #fff;
-        font-size: 1rem;
-        line-height: 1.7;
-    }
-
-    #profile {
-        padding: 20px 0 20px !important;
-    }
-
-    #albums {
-        padding: 24px 0 20px !important;
-    }
-
-    #schedule {
-        padding: 24px 0 28px !important;
-    }
-
-    .profile-header,
-    .albums-header,
-    .schedule-header {
-        margin-bottom: 16px;
-    }
-
-    .update-item {
-        padding: 12px 0;
-    }
-
-    .update-item .date {
-        font-size: 0.9rem;
-    }
-
-    .update-item p {
-        font-size: 0.95rem;
-        line-height: 1.7;
-    }
-
-    .album-gallery {
-        height: 240px;
-    }
-}
-
-/* =========================
-   FINAL: Profile Modal Fix
-   (override everything)
-========================= */
-
-/* オーバーレイ */
-.modal {
-    position: fixed;
-    inset: 0;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,0,0.75);
-    z-index: 2000;
-    padding: 24px;
-    overflow-y: auto;
-}
-
-/* 本体 */
-.modal-content {
-    position: relative;
-    display: flex;
-    flex-direction: row;
-    width: 900px;
-    max-width: 95%;
-    background: #000;
-    border-radius: 16px;
-    overflow: hidden;
-}
-
-/* 左：画像 */
-.modal-image {
-    width: 50%;
-    background: #000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-image img,
-#modalImage {
-    width: 100%;
-    height: auto;
-    max-height: 520px;
-    object-fit: contain; /* ← ここが超重要（切れ防止） */
-    object-position: center;
-    background: #000;
-}
-
-/* 右：テキスト */
-.modal-info,
-.member-info {
-    width: 50%;
-    padding: 32px 28px;
-    color: #fff;
-}
-
-/* 名前 */
-.modal-info h3,
-#modalName {
-    font-size: 2.2rem;
-    line-height: 1.2;
-    margin-bottom: 16px;
-    letter-spacing: 0.05em;
-}
-
-/* 説明文 */
-.modal-info p,
-#modalDescription {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 16px;
-}
-
-/* 詳細 */
-#modalDetails {
-    margin-top: 18px;
-}
-
-#modalDetails p {
-    font-size: 1rem;
-    line-height: 1.8;
-    margin-bottom: 10px;
-}
-
-#modalDetails p strong {
-    display: inline-block;
-    min-width: 110px;
-    color: #aaa;
-}
-
-/* 閉じる */
-.modal-close {
-    position: absolute;
-    top: 16px;
-    right: 18px;
-    font-size: 28px;
-    color: #fff;
-    cursor: pointer;
-    z-index: 10;
-}
-
-/* =========================
-   TABLET
-========================= */
-@media (max-width: 768px) {
-    .modal {
-        padding: 16px 12px;
-    }
-
-    .modal-content {
-        flex-direction: column !important;
-        width: 440px;
-        max-width: 100%;
-        border-radius: 14px;
-    }
-
-    .modal-image {
-        width: 100%;
-    }
-
-    .modal-image img,
-    #modalImage {
-        width: 100%;
-        height: 260px !important;
-        max-height: 260px !important;
-        object-fit: contain; /* ← 切れ防止 */
-    }
-
-    .modal-info,
-    .member-info {
-        width: 100%;
-        padding: 18px 18px 22px;
-    }
-
-    .modal-info h3,
-    #modalName {
-        font-size: 1.6rem;
-        margin-bottom: 12px;
-    }
-
-    .modal-info p,
-    #modalDescription,
-    #modalDetails p {
-        font-size: 0.95rem;
-        line-height: 1.7;
-    }
-
-    #modalDetails {
-        margin-top: 14px;
-    }
-
-    #modalDetails p strong {
-        min-width: 100px;
-    }
-}
-
-/* =========================
-   MOBILE
-========================= */
-@media (max-width: 576px) {
-    .modal {
-        padding: 0;
-    }
-
-    .modal-content {
-        width: calc(100% - 20px);
-        margin: 12px auto;
-        border-radius: 12px;
-    }
-
-    .modal-image img,
-    #modalImage {
-        height: 220px !important;
-        max-height: 220px !important;
-        object-fit: contain; /* ← 切れ防止 */
-    }
-
-    .modal-info,
-    .member-info {
-        padding: 16px 16px 20px;
-    }
-
-    .modal-info h3,
-    #modalName {
-        font-size: 1.4rem;
-        margin-bottom: 10px;
-    }
-
-    .modal-info p,
-    #modalDescription,
-    #modalDetails p {
-        font-size: 0.9rem;
-        line-height: 1.65;
-    }
-
-    #modalDetails p strong {
-        min-width: 92px;
-    }
-}
-
-/* =========================
-   MOBILE
-========================= */
-@media (max-width: 576px) {
-    .modal {
-        padding: 0;
-    }
-
-    .modal-content {
-        width: calc(100% - 20px);
-        margin: 12px auto;
-        border-radius: 12px;
-    }
-
-    .modal-image img,
-    #modalImage {
-        height: 220px !important;
-        max-height: 220px !important;
-    }
-
-    .modal-info,
-    .member-info {
-        padding: 16px 16px 20px;
-    }
-
-    .modal-info h3,
-    #modalName {
-        font-size: 1.4rem;
-        margin-bottom: 10px;
-    }
-
-    .modal-info p,
-    #modalDescription,
-    #modalDetails p {
-        font-size: 0.9rem;
-        line-height: 1.65;
-    }
-
-    #modalDetails p strong {
-        min-width: 92px;
-    }
-}
-
-/* =========================
-   HOME spacing killer
-========================= */
-@media (max-width: 768px) {
-    #home {
-        padding: 16px 0 20px !important;
-        min-height: auto !important;
-        height: auto !important;
-    }
-
-    .home-content {
-        display: flex !important;
-        flex-direction: column !important;
-        align-items: center;
-        justify-content: flex-start !important;
-        gap: 12px !important;
-        width: 100% !important;
-        min-height: auto !important;
-        height: auto !important;
-        padding: 0 !important;
-        margin: 0 !important;
-    }
-
-    .home-text {
-        width: 100%;
-        max-width: 100%;
-        padding: 0 16px !important;
-        margin: 0 !important;
-        text-align: center;
-    }
-
-    .home-text h2 {
-        margin-bottom: 8px !important;
-    }
-
-    .home-text p {
-        margin: 0 !important;
-    }
-
-    .home-image {
-        width: calc(100% - 32px) !important;
-        height: auto !important;
-        max-height: none !important;
-        margin: 0 auto !important;
-    }
-}
-
-@media (max-width: 576px) {
-    #home {
         padding: 12px 0 16px !important;
     }
 
@@ -930,42 +438,35 @@ footer {
         padding: 0 12px !important;
     }
 
-    .home-image {
+    .home-text h2 {
+        font-size: 1.5rem;
+    }
+
+    .home-text p {
+        font-size: 0.88rem;
+    }
+
+    .home-image,
+    .updates-list {
         width: calc(100% - 24px) !important;
-    }
-}
-
-/* =========================
-   PROFILE gap killer
-========================= */
-@media (max-width: 768px) {
-    #profile {
-        padding-top: 8px !important;
-        margin-top: 0 !important;
-        min-height: auto !important;
-        height: auto !important;
-    }
-
-    .profile-header {
-        margin: 0 0 14px !important;
-        padding: 0 16px !important;
-    }
-
-    .profile-header h2 {
-        margin: 0 0 8px !important;
-        line-height: 1.1;
-    }
-
-    .profile-header p {
-        margin: 0 !important;
     }
 
     .gallery {
-        margin-top: 0 !important;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 10px;
+        width: calc(100% - 24px) !important;
     }
-}
 
-@media (max-width: 576px) {
+    .gallery-item .name {
+        font-size: 1rem;
+    }
+
+    .hover-effect {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
     #profile {
         padding-top: 0 !important;
         padding-bottom: 20px !important;
@@ -986,56 +487,8 @@ footer {
         line-height: 1.5 !important;
     }
 
-    .gallery {
-        width: calc(100% - 24px) !important;
-        margin: 0 auto !important;
-    }
-}
-
-/* =========================
-   UPDATES gap killer
-========================= */
-@media (max-width: 768px) {
     #albums {
-        padding-bottom: 8px !important;
-        margin-bottom: 0 !important;
-        min-height: auto !important;
-        height: auto !important;
-    }
-
-    .albums-header {
-        margin-bottom: 12px !important;
-    }
-
-    .album-gallery {
-        margin-bottom: 0 !important;
-    }
-
-    #schedule {
-        padding-top: 8px !important;
-        margin-top: 0 !important;
-        min-height: auto !important;
-        height: auto !important;
-    }
-
-    .schedule-header {
-        margin: 0 0 14px !important;
-        padding: 0 16px !important;
-    }
-
-    .schedule-header h2 {
-        margin: 0 0 8px !important;
-        line-height: 1.1;
-    }
-
-    .schedule-header p {
-        margin: 0 !important;
-    }
-}
-
-@media (max-width: 576px) {
-    #albums {
-        padding-bottom: 0 !important;
+        padding: 24px 0 0 !important;
     }
 
     #schedule {
@@ -1058,7 +511,20 @@ footer {
         line-height: 1.5 !important;
     }
 
-    .updates-list {
-        margin-top: 0 !important;
+    .update-item {
+        padding: 12px 0;
+    }
+
+    .update-item .date {
+        font-size: 0.9rem;
+    }
+
+    .update-item p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+    }
+
+    .album-gallery {
+        height: 240px;
     }
 }
